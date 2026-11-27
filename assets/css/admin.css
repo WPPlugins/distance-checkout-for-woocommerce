@@ -1,0 +1,33 @@
+/* Distance Checkout for WooCommerce Admin Styles */
+
+.distchfo-settings-wrap {
+    max-width: 100%;
+}
+
+.distchfo-settings-wrap .form-table {
+    margin-top: 20px;
+}
+
+.distchfo-settings-wrap .form-table th {
+    vertical-align: top;
+    padding-top: 10px;
+}
+
+.distchfo-settings-wrap .form-table input[type="text"],
+.distchfo-settings-wrap .form-table input[type="password"],
+.distchfo-settings-wrap .form-table input[type="number"],
+.distchfo-settings-wrap .form-table textarea {
+    width: 100%;
+    max-width: 400px;
+}
+
+.distchfo-settings-wrap .form-table textarea {
+    max-width: 500px;
+}
+
+.distchfo-settings-wrap .description {
+    display: block;
+    margin-top: 5px;
+    font-style: italic;
+    color: #666;
+}

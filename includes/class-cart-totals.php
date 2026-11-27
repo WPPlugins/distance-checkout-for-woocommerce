@@ -1,0 +1,127 @@
+<?php
+
+class DISTCHFO_Cart_Totals
+{
+
+    private $settings;
+    private $logger;
+
+    public function __construct()
+    {
+        $this->settings = new DISTCHFO_Settings();
+        $this->logger   = new DISTCHFO_Logger();
+    }
+
+    /**
+     * Hook: woocommerce_cart_calculate_fees
+     *
+     * Runs the calculation pipeline and applies the DISTCHFO delivery fee to the cart.
+     * Does nothing for pickup mode or when the calculation state is incomplete.
+     *
+     * @param WC_Cart $cart The WooCommerce cart object.
+     */
+    public function apply_cart_fees($cart)
+    {
+        $this->logger->debug('=== Cart Totals: apply_cart_fees START ===');
+
+        $checkout_controller = new DISTCHFO_Checkout_Controller();
+        $state               = $checkout_controller->get_calculation_state();
+
+        $this->logger->debug('Calculation state success: ' . ($state['success'] ? 'yes' : 'no'));
+        $this->logger->debug('Fulfillment method: ' . ($state['fulfillment_method'] ?? 'unknown'));
+        $this->logger->debug('Shipping required: ' . ($state['shipping_required'] ? 'yes' : 'no'));
+
+        if (! isset($state['success']) || ! $state['success']) {
+            $this->logger->debug('Cart totals: no DISTCHFO totals due to state failure: ' . ($state['message'] ?? 'unknown'));
+            $this->logger->debug('=== Cart Totals: apply_cart_fees END (NO FEES) ===');
+            return;
+        }
+
+        $shipping_amount = 0.0;
+        if ($state['shipping_required'] && isset($state['shipping']['rounded_shipping'])) {
+            $shipping_amount = floatval($state['shipping']['rounded_shipping']);
+        }
+
+        // Delivery row
+        if ($shipping_amount > 0) {
+            $cart->add_fee(__('Shipping', 'distance-checkout-for-woocommerce'), $shipping_amount, false, '');
+            $this->logger->debug('✓ Shipping fee added: ' . $shipping_amount);
+        } else {
+            $this->logger->debug('No shipping fee (pickup or zero amount)');
+        }
+
+        // Tax calculation
+        $tax_rate = 0;
+        $sales_tax_amount = 0;
+        $shipping_tax_amount = 0;
+
+        if (isset($state['tax']['success']) && $state['tax']['success'] && isset($state['tax']['tax_rate'])) {
+            $tax_rate = floatval($state['tax']['tax_rate']);
+            $this->logger->debug('Tax rate available: ' . $tax_rate . '%');
+
+            $subtotal = floatval($cart->get_subtotal());
+            $sales_tax_amount = round($subtotal * ($tax_rate / 100), wc_get_price_decimals());
+
+            $taxable_shipping = ('yes' === $this->settings->get_setting('taxable_shipping'));
+            if ($taxable_shipping && $shipping_amount > 0) {
+                $shipping_tax_amount = round($shipping_amount * ($tax_rate / 100), wc_get_price_decimals());
+            }
+
+            $combined_tax = $sales_tax_amount + $shipping_tax_amount;
+
+            if ($combined_tax > 0) {
+                $tax_label = sprintf(
+                    /* translators: %s: tax rate percentage, e.g. 7.75% */
+                    __('Sales Tax (%s%%)', 'distance-checkout-for-woocommerce'),
+                    number_format($tax_rate, 2)
+                );
+                $cart->add_fee($tax_label, $combined_tax, false, '');
+                $this->logger->debug('✓ Combined tax fee added: ' . $combined_tax . ' (product: ' . $sales_tax_amount . ' + shipping: ' . $shipping_tax_amount . ') @ ' . $tax_rate . '%');
+            } else {
+                $this->logger->debug('Combined tax amount is zero, no fee added');
+            }
+        } else {
+            $this->logger->debug('Tax calculation failed or no tax rate available');
+        }
+
+        $this->logger->debug('=== Cart Totals: apply_cart_fees END (FEES APPLIED) ===');
+    }
+
+    public function apply_sales_tax($cart, $tax_amount)
+    {
+        // TODO: Implement sales tax integration
+        $this->logger->info('Applying sales tax: ' . $tax_amount);
+
+        return true;
+    }
+
+    public function apply_shipping_tax($cart, $tax_amount)
+    {
+        // TODO: Implement shipping tax integration
+        $this->logger->info('Applying shipping tax: ' . $tax_amount);
+
+        return true;
+    }
+
+    public function update_total_rows()
+    {
+        // TODO: Update WooCommerce total row display
+        return true;
+    }
+
+    public function get_cart_subtotal()
+    {
+        if (WC()->cart) {
+            return WC()->cart->get_subtotal();
+        }
+        return 0;
+    }
+
+    public function get_cart_total()
+    {
+        if (WC()->cart) {
+            return WC()->cart->get_total('raw');
+        }
+        return 0;
+    }
+}

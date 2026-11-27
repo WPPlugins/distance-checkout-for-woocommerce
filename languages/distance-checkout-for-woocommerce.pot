@@ -1,0 +1,450 @@
+# Copyright (C) 2026 Pavlo Bondarchuk
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Distance Checkout for WooCommerce 1.7.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/distance-checkout-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T07:55:16+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: distance-checkout-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: distance-checkout-for-woocommerce.php
+msgid "Distance Checkout for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: distance-checkout-for-woocommerce.php
+msgid "Distance-based checkout for WooCommerce with delivery and pickup options."
+msgstr ""
+
+#. Author of the plugin
+#: distance-checkout-for-woocommerce.php
+msgid "Pavlo Bondarchuk"
+msgstr ""
+
+#. Author URI of the plugin
+#: distance-checkout-for-woocommerce.php
+msgid "https://bonddesign.top"
+msgstr ""
+
+#: admin/class-admin-order-display.php:29
+#: admin/class-admin-order-display.php:40
+msgid "DISTCHFO Calculation Details"
+msgstr ""
+
+#: admin/class-admin-order-display.php:64
+msgid "Unable to load order data."
+msgstr ""
+
+#: admin/class-admin-order-display.php:81
+msgid "No DISTCHFO calculation data stored for this order."
+msgstr ""
+
+#: admin/class-admin-order-display.php:180
+msgid "Fulfillment Method"
+msgstr ""
+
+#: admin/class-admin-order-display.php:186
+msgid "Store ID"
+msgstr ""
+
+#: admin/class-admin-order-display.php:191
+msgid "Store Name"
+msgstr ""
+
+#: admin/class-admin-order-display.php:198
+#: admin/views/settings-page.php:81
+msgid "Store Address"
+msgstr ""
+
+#: admin/class-admin-order-display.php:203
+msgid "Customer Address"
+msgstr ""
+
+#: admin/class-admin-order-display.php:209
+msgid "Distance"
+msgstr ""
+
+#: admin/class-admin-order-display.php:214
+msgid "Shipping Amount"
+msgstr ""
+
+#: admin/class-admin-order-display.php:220
+msgid "Tax Rate"
+msgstr ""
+
+#: admin/class-admin-order-display.php:225
+msgid "Sales Tax Amount"
+msgstr ""
+
+#: admin/class-admin-order-display.php:230
+msgid "Shipping Tax Amount"
+msgstr ""
+
+#: admin/class-admin-order-display.php:235
+msgid "Tax Source"
+msgstr ""
+
+#: admin/class-admin-order-display.php:241
+msgid "Shipping Required"
+msgstr ""
+
+#: admin/class-admin-order-display.php:242
+#: admin/class-admin-order-display.php:250
+msgid "No"
+msgstr ""
+
+#: admin/class-admin-order-display.php:248
+msgid "Calculation Success"
+msgstr ""
+
+#: admin/class-admin-order-display.php:250
+msgid "Yes"
+msgstr ""
+
+#: admin/class-admin-order-display.php:256
+msgid "Calculation Message"
+msgstr ""
+
+#: admin/class-admin-order-display.php:264
+msgid "Tax Fallback Used"
+msgstr ""
+
+#: admin/class-admin-order-display.php:265
+msgid "Tax could not be automatically calculated. Manual review may be needed."
+msgstr ""
+
+#: admin/class-admin-order-display.php:271
+#: admin/views/settings-page.php:306
+msgid "Calculation Mode"
+msgstr ""
+
+#: admin/class-admin-order-display.php:277
+#: admin/views/settings-page.php:330
+msgid "Mock Scenario"
+msgstr ""
+
+#: admin/class-admin-order-display.php:356
+msgid "miles"
+msgstr ""
+
+#: admin/class-admin.php:19
+#: admin/class-admin.php:20
+msgid "Distance Checkout"
+msgstr ""
+
+#: admin/class-admin.php:30
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/class-admin.php:49
+msgid "Settings saved successfully."
+msgstr ""
+
+#: admin/class-admin.php:90
+msgid "Settings"
+msgstr ""
+
+#: admin/views/settings-page.php:13
+msgid "Distance Checkout for WooCommerce Settings"
+msgstr ""
+
+#: admin/views/settings-page.php:24
+msgid "Google Frontend API Key"
+msgstr ""
+
+#: admin/views/settings-page.php:35
+msgid "Used for checkout address autocomplete."
+msgstr ""
+
+#: admin/views/settings-page.php:43
+msgid "Google Backend API Key"
+msgstr ""
+
+#: admin/views/settings-page.php:54
+msgid "Used for Geocoding and Distance Matrix requests from the server."
+msgstr ""
+
+#: admin/views/settings-page.php:62
+msgid "RapidAPI Tax API Key"
+msgstr ""
+
+#: admin/views/settings-page.php:73
+msgid "Your RapidAPI key for Sales Tax Rates API. Get it from RapidAPI."
+msgstr ""
+
+#: admin/views/settings-page.php:91
+msgid "Full address of your main store location."
+msgstr ""
+
+#: admin/views/settings-page.php:99
+msgid "Rate per Mile"
+msgstr ""
+
+#: admin/views/settings-page.php:112
+msgid "Shipping cost per mile."
+msgstr ""
+
+#: admin/views/settings-page.php:120
+msgid "Base Shipping Fee"
+msgstr ""
+
+#: admin/views/settings-page.php:133
+msgid "Base fee applied to all deliveries."
+msgstr ""
+
+#: admin/views/settings-page.php:141
+msgid "Minimum Shipping Cost"
+msgstr ""
+
+#: admin/views/settings-page.php:154
+msgid "Minimum shipping cost threshold."
+msgstr ""
+
+#: admin/views/settings-page.php:162
+msgid "Rounding Step"
+msgstr ""
+
+#: admin/views/settings-page.php:175
+msgid "Round up to the nearest whole dollar amount. For example, 5 rounds up to the nearest $5."
+msgstr ""
+
+#: admin/views/settings-page.php:183
+msgid "Maximum Delivery Distance (miles)"
+msgstr ""
+
+#: admin/views/settings-page.php:195
+msgid "Maximum distance for delivery option availability."
+msgstr ""
+
+#: admin/views/settings-page.php:203
+msgid "Out of delivery area message"
+msgstr ""
+
+#: admin/views/settings-page.php:213
+msgid "Shown to customers when their address is outside the allowed delivery distance. Leave empty to use the default message."
+msgstr ""
+
+#: admin/views/settings-page.php:221
+msgid "Taxable Shipping"
+msgstr ""
+
+#: admin/views/settings-page.php:232
+msgid "Enable tax calculation on shipping costs."
+msgstr ""
+
+#: admin/views/settings-page.php:240
+msgid "Debug Mode"
+msgstr ""
+
+#: admin/views/settings-page.php:251
+msgid "Enable debug logging."
+msgstr ""
+
+#: admin/views/settings-page.php:259
+msgid "API Timeout (seconds)"
+msgstr ""
+
+#: admin/views/settings-page.php:271
+msgid "Timeout in seconds for external API requests."
+msgstr ""
+
+#: admin/views/settings-page.php:279
+msgid "Fallback Mode"
+msgstr ""
+
+#: admin/views/settings-page.php:288
+msgid "Block Checkout"
+msgstr ""
+
+#: admin/views/settings-page.php:291
+msgid "Hide Delivery Option"
+msgstr ""
+
+#: admin/views/settings-page.php:294
+msgid "Manual Review"
+msgstr ""
+
+#: admin/views/settings-page.php:298
+msgid "Behavior when distance/tax service is unavailable."
+msgstr ""
+
+#: admin/views/settings-page.php:315
+msgid "Live API"
+msgstr ""
+
+#: admin/views/settings-page.php:318
+msgid "Mock Data"
+msgstr ""
+
+#: admin/views/settings-page.php:322
+msgid "Choose between live API calculations or mock data for testing."
+msgstr ""
+
+#: admin/views/settings-page.php:339
+msgid "Happy Path (delivery succeeds)"
+msgstr ""
+
+#: admin/views/settings-page.php:342
+msgid "Incomplete Address"
+msgstr ""
+
+#: admin/views/settings-page.php:345
+msgid "Out of Delivery Zone"
+msgstr ""
+
+#: admin/views/settings-page.php:348
+msgid "API Failure"
+msgstr ""
+
+#: admin/views/settings-page.php:352
+msgid "Active only when Calculation Mode is set to Mock Data."
+msgstr ""
+
+#: admin/views/settings-page.php:355
+msgid "Mock Mode Quick Guide"
+msgstr ""
+
+#: admin/views/settings-page.php:357
+msgid "Mock mode uses real plugin inputs for business logic (Rate per Mile, Base Fee, Minimum Shipping, Rounding, Max Distance, Store Address, fulfillment method, checkout/session data). Only provider responses are simulated."
+msgstr ""
+
+#: admin/views/settings-page.php:359
+msgid "Scenario behavior:"
+msgstr ""
+
+#: admin/views/settings-page.php:361
+msgid "Happy Path — distance and tax provider responses succeed"
+msgstr ""
+
+#: admin/views/settings-page.php:362
+msgid "Incomplete Address — address validation fails in provider path"
+msgstr ""
+
+#: admin/views/settings-page.php:363
+msgid "Out of Delivery Zone — distance provider returns 100 miles (beyond max)"
+msgstr ""
+
+#: admin/views/settings-page.php:364
+msgid "API Failure — provider response is simulated as failure"
+msgstr ""
+
+#: admin/views/settings-page.php:366
+msgid "Example built-in mock defaults: happy_path distance = 12 mi, out_of_delivery_zone distance = 100 mi, delivery tax=8.25%, pickup tax=7.75%"
+msgstr ""
+
+#. translators: %d: maximum delivery distance in miles
+#: includes/class-calculation-coordinator.php:161
+#, php-format
+msgid "Delivery is not available to your address. Maximum delivery distance is %d miles."
+msgstr ""
+
+#: includes/class-cart-totals.php:47
+msgid "Shipping"
+msgstr ""
+
+#. translators: %s: tax rate percentage, e.g. 7.75%
+#: includes/class-cart-totals.php:75
+#, php-format
+msgid "Sales Tax (%s%%)"
+msgstr ""
+
+#: includes/class-checkout-controller.php:159
+msgid "Delivery is not available for your address. Please choose pickup or update your address."
+msgstr ""
+
+#: includes/class-checkout-controller.php:190
+msgid "Checkout is temporarily unavailable because taxes could not be calculated."
+msgstr ""
+
+#: includes/class-checkout-controller.php:191
+msgid "We are unable to calculate taxes for pickup at this time. Please try again later."
+msgstr ""
+
+#: includes/class-checkout-controller.php:192
+msgid "We are unable to calculate taxes for delivery at this time. Please try again later or choose Self Pickup."
+msgstr ""
+
+#: includes/class-checkout-controller.php:193
+msgid "Total unavailable until taxes are calculated."
+msgstr ""
+
+#: includes/class-checkout-controller.php:244
+msgid "Your address is out of delivery area please call us at (916) 915-9224."
+msgstr ""
+
+#: includes/class-checkout-controller.php:267
+msgid "Tax calculation failed."
+msgstr ""
+
+#: includes/class-checkout-controller.php:271
+msgid "We are unable to calculate taxes for your order at this time. Please try again or contact support."
+msgstr ""
+
+#: includes/class-checkout-controller.php:367
+msgid "We could not validate this delivery address precisely enough. Please check the street, city, and ZIP code, or choose Self Pickup."
+msgstr ""
+
+#: includes/class-checkout-controller.php:383
+msgid "Unable to calculate delivery distance. Please check your address or contact us."
+msgstr ""
+
+#: includes/class-checkout-controller.php:564
+msgid "Tax Calculation Notice"
+msgstr ""
+
+#: includes/class-checkout-controller.php:567
+msgid "We could not calculate taxes automatically. Your order was submitted and may require manual review."
+msgstr ""
+
+#: includes/class-order-meta.php:108
+msgid "Sales Tax"
+msgstr ""
+
+#: includes/class-order-meta.php:111
+msgid "Shipping Tax"
+msgstr ""
+
+#: includes/class-plugin.php:44
+msgid "Distance Checkout for WooCommerce requires WooCommerce to be installed and activated."
+msgstr ""
+
+#: templates/checkout-delivery-method.php:14
+#: templates/checkout-delivery-method.php:15
+msgid "Choose delivery method"
+msgstr ""
+
+#: templates/checkout-delivery-method.php:25
+msgid "Delivery"
+msgstr ""
+
+#: templates/checkout-delivery-method.php:26
+msgid "Shipping cost depends on distance"
+msgstr ""
+
+#: templates/checkout-delivery-method.php:38
+msgid "Pickup"
+msgstr ""
+
+#: templates/checkout-delivery-method.php:39
+msgid "No Shipping Fee"
+msgstr ""
+
+#: templates/checkout-store-selector.php:21
+msgid "Pickup Location"
+msgstr ""
+
+#: templates/checkout-store-selector.php:21
+msgid "Select Pickup Store"
+msgstr ""
+
+#: templates/checkout-store-selector.php:24
+msgid "No pickup store configured."
+msgstr ""
